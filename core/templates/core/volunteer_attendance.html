@@ -1,0 +1,114 @@
+
+
+
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Attendance | VolunteerConnect</title>
+
+    <link rel="stylesheet" href="{% static 'core/css/volunteer_attendance.css' %}">
+</head>
+
+<body>
+
+<div class="page">
+
+    <aside class="sidebar">
+        <div class="brand">VolunteerConnect</div>
+
+        <a href="{% url 'volunteer_dashboard' %}">
+            Dashboard
+        </a>
+
+        <a href="{% url 'shift_list' %}">
+            Available Shifts
+        </a>
+
+        <a href="{% url 'volunteer_attendance' %}" class="active">
+            My Attendance
+        </a>
+
+        <form method="post" action="{% url 'logout' %}">
+            {% csrf_token %}
+            <button type="submit">Logout</button>
+        </form>
+    </aside>
+
+    <main class="content">
+
+        <header class="header">
+            <h1>My Attendance</h1>
+            <p>View your attendance records for registered shifts.</p>
+        </header>
+
+        {% if signups %}
+
+            <div class="attendance-grid">
+
+                {% for signup in signups %}
+
+                    <div class="attendance-card">
+
+                        <h2>{{ signup.shift.title }}</h2>
+
+                        <p>
+                            <strong>Event:</strong>
+                            {{ signup.shift.event.title }}
+                        </p>
+
+                        <p>
+                            <strong>Zone:</strong>
+                            {{ signup.shift.zone.name }}
+                        </p>
+
+                        <p>
+                            <strong>Start Time:</strong>
+                            {{ signup.shift.start_time }}
+                        </p>
+
+                        <p>
+                            <strong>End Time:</strong>
+                            {{ signup.shift.end_time }}
+                        </p>
+
+                        <p><strong>Attendance:</strong></p>
+
+                        {% if signup.attendance %}
+                            <span class="status">
+                                {{ signup.attendance.get_status_display }}
+                            </span>
+                        {% else %}
+                            <span class="status not-marked">
+                                Not Marked
+                            </span>
+                        {% endif %}
+
+                    </div>
+
+                {% endfor %}
+
+            </div>
+
+        {% else %}
+
+            <div class="empty-state">
+                You have not signed up for any shifts yet.
+            </div>
+
+        {% endif %}
+
+        <a href="{% url 'shift_list' %}" class="action-link">
+            Back to Shifts
+        </a>
+
+    </main>
+
+</div>
+
+</body>
+</html>
+

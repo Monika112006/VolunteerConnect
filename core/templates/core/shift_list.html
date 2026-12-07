@@ -1,0 +1,135 @@
+
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Available Shifts | VolunteerConnect</title>
+
+    <link rel="stylesheet" href="{% static 'core/css/shift_list.css' %}">
+</head>
+<body>
+
+<div class="page">
+
+    <aside class="sidebar">
+        <div class="brand">VolunteerConnect</div>
+
+        {% if request.user.role == 'VOLUNTEER' %}
+            <a href="{% url 'volunteer_dashboard' %}">Dashboard</a>
+        {% elif request.user.role == 'ORGANIZER' %}
+            <a href="{% url 'organizer_dashboard' %}">Dashboard</a>
+        {% elif request.user.role == 'ZONE_LEAD' %}
+            <a href="{% url 'zone_lead_dashboard' %}">Dashboard</a>
+        {% elif request.user.role == 'ADMIN' %}
+            <a href="{% url 'administrator_dashboard' %}">Dashboard</a>
+        {% endif %}
+
+        <a href="{% url 'shift_list' %}" class="active">Available Shifts</a>
+
+        {% if request.user.role == 'VOLUNTEER' %}
+            <a href="{% url 'volunteer_attendance' %}">My Attendance</a>
+        {% endif %}
+
+        <form method="post" action="{% url 'logout' %}">
+            {% csrf_token %}
+            <button type="submit">Logout</button>
+        </form>
+    </aside>
+
+    <main class="content">
+
+        <header class="header">
+            <h1>Available Shifts</h1>
+
+            {% if request.user.role == 'ORGANIZER' or request.user.role == 'ADMIN' or request.user.role == 'ZONE_LEAD' %}
+                <a href="{% url 'shift_create' %}" class="create-button">
+                    + Create Shift
+                </a>
+            {% endif %}
+        </header>
+
+        {% if messages %}
+            {% for message in messages %}
+                <div class="message">{{ message }}</div>
+            {% endfor %}
+        {% endif %}
+
+        <section class="shift-grid">
+
+            {% for shift in shifts %}
+
+                <article class="shift-card">
+
+                    <h2>{{ shift.title }}</h2>
+
+                    <p><strong>Event:</strong> {{ shift.event.title }}</p>
+                    <p><strong>Zone:</strong> {{ shift.zone.name }}</p>
+                    <p><strong>Start:</strong> {{ shift.start_time }}</p>
+                    <p><strong>End:</strong> {{ shift.end_time }}</p>
+                    <p><strong>Capacity:</strong> {{ shift.capacity }}</p>
+
+                    {% if request.user.role == 'VOLUNTEER' %}
+
+                        {% if shift.my_signup %}
+
+                            <div class="status">Signup Status: Active</div>
+
+                            <form method="POST"
+                                  action="{% url 'signup_withdraw' shift.my_signup.id %}">
+                                {% csrf_token %}
+
+                                <button type="submit" class="withdraw-button">
+                                    Withdraw
+                                </button>
+                            </form>
+
+                        {% else %}
+
+                            <div class="actions">
+                                <a href="{% url 'signup_create' shift.id %}"
+                                   class="action-button">
+                                    Sign Up
+                                </a>
+                            </div>
+
+                        {% endif %}
+
+                    {% endif %}
+
+                    {% if request.user.role == 'ORGANIZER' or request.user.role == 'ADMIN' or request.user.role == 'ZONE_LEAD' %}
+
+                        <div class="actions">
+
+                            <a href="{% url 'shift_update' shift.id %}"
+                               class="secondary-button">Edit</a>
+
+                            <a href="{% url 'shift_delete' shift.id %}"
+                               class="secondary-button">Delete</a>
+
+                            <a href="{% url 'attendance_roster' shift.id %}"
+                               class="action-button">View Attendance</a>
+
+                        </div>
+
+                    {% endif %}
+
+                </article>
+
+            {% empty %}
+
+                <div class="empty-state">
+                    No shifts available.
+                </div>
+
+            {% endfor %}
+
+        </section>
+
+    </main>
+
+</div>
+
+</body>
+</html>

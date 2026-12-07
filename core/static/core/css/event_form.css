@@ -1,0 +1,181 @@
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background: #f5f7fb;
+    color: #263248;
+}
+
+.page {
+    display: flex;
+    min-height: 100vh;
+}
+
+.sidebar {
+    width: 245px;
+    background: #172b4d;
+    color: white;
+    padding: 25px 18px;
+    display: flex;
+    flex-direction: column;
+    flex-shrink: 0;
+}
+
+.brand {
+    font-size: 21px;
+    font-weight: bold;
+    margin-bottom: 35px;
+    padding: 0 10px;
+}
+
+.sidebar a {
+    color: #dce4f2;
+    text-decoration: none;
+    padding: 13px 14px;
+    margin-bottom: 8px;
+    border-radius: 6px;
+    font-size: 15px;
+}
+
+.sidebar a:hover,
+.sidebar a.active {
+    background: #29466f;
+    color: white;
+}
+
+.sidebar .logout {
+    margin-top: auto;
+}
+
+.content {
+    flex: 1;
+    padding: 35px;
+    min-width: 0;
+}
+
+.form-container {
+    max-width: 750px;
+    margin: 0 auto;
+    background: white;
+    padding: 35px;
+    border-radius: 10px;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.04);
+}
+
+.form-container h1 {
+    color: #172b4d;
+    font-size: 26px;
+    margin-bottom: 10px;
+}
+
+.subtitle {
+    color: #68758a;
+    margin-bottom: 28px;
+}
+
+form p {
+    margin-bottom: 20px;
+}
+
+form label {
+    display: block;
+    font-weight: 600;
+    margin-bottom: 8px;
+    color: #35445e;
+}
+
+form input,
+form textarea,
+form select {
+    width: 100%;
+    padding: 12px;
+    border: 1px solid #d6dce6;
+    border-radius: 6px;
+    font-family: Arial, sans-serif;
+    font-size: 14px;
+    color: #263248;
+}
+
+form textarea {
+    min-height: 110px;
+    resize: vertical;
+}
+
+form input:focus,
+form textarea:focus,
+form select:focus {
+    outline: none;
+    border-color: #29466f;
+    box-shadow: 0 0 0 2px rgba(41, 70, 111, 0.1);
+}
+
+.helptext {
+    display: block;
+    color: #68758a;
+    font-size: 12px;
+    margin-top: 6px;
+}
+
+.errorlist {
+    color: #b42318;
+    margin: 8px 0;
+    padding-left: 20px;
+    font-size: 13px;
+}
+
+.form-actions {
+    display: flex;
+    gap: 12px;
+    margin-top: 25px;
+}
+
+.save-button,
+.cancel-button {
+    padding: 12px 20px;
+    border: none;
+    border-radius: 6px;
+    font-size: 14px;
+    text-decoration: none;
+    cursor: pointer;
+}
+
+.save-button {
+    background: #172b4d;
+    color: white;
+}
+
+.save-button:hover {
+    background: #29466f;
+}
+
+.cancel-button {
+    background: #e8edf5;
+    color: #263248;
+}
+
+.cancel-button:hover {
+    background: #dce4f2;
+}
+
+@media (max-width: 700px) {
+    .page {
+        flex-direction: column;
+    }
+
+    .sidebar {
+        width: 100%;
+    }
+
+    .content {
+        padding: 18px;
+    }
+
+    .form-container {
+        padding: 22px;
+    }
+}

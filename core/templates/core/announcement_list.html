@@ -1,0 +1,124 @@
+
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Announcements | VolunteerConnect</title>
+
+    <link rel="stylesheet" href="{% static 'core/css/announcement_list.css' %}">
+</head>
+
+<body>
+
+<div class="page">
+
+    <aside class="sidebar">
+
+        <div class="brand">VolunteerConnect</div>
+
+        {% if request.user.role == 'ORGANIZER' %}
+            <a href="{% url 'organizer_dashboard' %}">Dashboard</a>
+        {% elif request.user.role == 'ADMIN' %}
+            <a href="{% url 'administrator_dashboard' %}">Dashboard</a>
+        {% endif %}
+
+        <a href="{% url 'event_list' %}">Events</a>
+        <a href="{% url 'shift_list' %}">Shifts</a>
+        <a href="{% url 'announcement_list' %}" class="active">Announcements</a>
+        <a href="{% url 'audit_log_list' %}">Audit Logs</a>
+
+        <form method="post" action="{% url 'logout' %}">
+            {% csrf_token %}
+            <button type="submit" class="logout">Logout</button>
+        </form>
+
+    </aside>
+
+    <main class="content">
+
+        <header class="header">
+
+            <div>
+                <h1>Announcements</h1>
+                <p>Manage VolunteerConnect announcements.</p>
+            </div>
+
+            <a href="{% url 'announcement_create' %}" class="primary-button">
+                + Create Announcement
+            </a>
+
+        </header>
+
+        {% if messages %}
+            {% for message in messages %}
+                <div class="message">{{ message }}</div>
+            {% endfor %}
+        {% endif %}
+
+        <section class="announcement-grid">
+
+            {% for announcement in announcements %}
+
+                <article class="announcement-card">
+
+                    <h2>{{ announcement.title }}</h2>
+
+                    <p class="event-name">
+                        <strong>Event:</strong>
+                        {{ announcement.event.title }}
+                    </p>
+
+                    <p class="announcement-message">
+                        {{ announcement.message }}
+                    </p>
+
+                    <div class="announcement-details">
+
+                        <p>
+                            <strong>Created By:</strong>
+                            {{ announcement.created_by.username }}
+                        </p>
+
+                        <p>
+                            <strong>Created At:</strong>
+                            {{ announcement.created_at }}
+                        </p>
+
+                    </div>
+
+                    <div class="card-actions">
+
+                        <a href="{% url 'announcement_update' announcement.id %}"
+                           class="edit-button">
+                            Edit
+                        </a>
+
+                        <a href="{% url 'announcement_delete' announcement.id %}"
+                           class="delete-button">
+                            Delete
+                        </a>
+
+                    </div>
+
+                </article>
+
+            {% empty %}
+
+                <div class="empty-state">
+                    <h2>No announcements available</h2>
+                    <p>There are currently no announcements to display.</p>
+                </div>
+
+            {% endfor %}
+
+        </section>
+
+    </main>
+
+</div>
+
+</body>
+</html>

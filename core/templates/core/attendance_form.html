@@ -1,0 +1,43 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mark Attendance | VolunteerConnect</title>
+</head>
+
+<body>
+
+    <h1>VolunteerConnect</h1>
+
+    <h2>Mark Volunteer Attendance</h2>
+
+    <h3>{{ signup.volunteer.user.username }}</h3>
+
+    <p>
+        <strong>Shift:</strong> {{ signup.shift.title }}
+    </p>
+
+    <p>
+        <strong>Event:</strong> {{ signup.shift.event.title }}
+    </p>
+
+    <p>
+        <strong>Zone:</strong> {{ signup.shift.zone.name }}
+    </p>
+
+    <form method="POST">
+        {% csrf_token %}
+
+        {{ form.as_p }}
+
+        <button type="submit">Save Attendance</button>
+    </form>
+
+    <br>
+
+    <a href="{% url 'shift_list' %}">Back to Shifts</a>
+
+</body>
+</html>

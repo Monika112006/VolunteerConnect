@@ -1,0 +1,41 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Confirm Shift Signup | VolunteerConnect</title>
+</head>
+
+<body>
+
+    <h1>VolunteerConnect</h1>
+
+    <h2>Confirm Shift Signup</h2>
+
+    <h3>{{ shift.title }}</h3>
+
+    <p><strong>Event:</strong> {{ shift.event.title }}</p>
+
+    <p><strong>Zone:</strong> {{ shift.zone.name }}</p>
+
+    <p><strong>Start Time:</strong> {{ shift.start_time }}</p>
+
+    <p><strong>End Time:</strong> {{ shift.end_time }}</p>
+
+    <p><strong>Capacity:</strong> {{ shift.capacity }}</p>
+
+    <form method="POST">
+        {% csrf_token %}
+
+        {{ form.as_p }}
+
+        <button type="submit">Confirm Signup</button>
+    </form>
+
+    <br>
+
+    <a href="{% url 'shift_list' %}">Cancel</a>
+
+</body>
+</html>

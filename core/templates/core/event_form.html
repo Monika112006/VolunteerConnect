@@ -1,0 +1,70 @@
+
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{{ title }} | VolunteerConnect</title>
+
+    <link rel="stylesheet" href="{% static 'core/css/event_form.css' %}">
+</head>
+
+<body>
+
+<div class="page">
+
+    <aside class="sidebar">
+
+        <div class="brand">VolunteerConnect</div>
+
+        <a href="{% url 'organizer_dashboard' %}">Dashboard</a>
+        <a href="{% url 'event_list' %}" class="active">Events</a>
+        <a href="{% url 'shift_list' %}">Shifts</a>
+        <a href="{% url 'announcement_list' %}">Announcements</a>
+        <a href="{% url 'audit_log_list' %}">Audit Logs</a>
+
+        <form method="post" action="{% url 'logout' %}">
+            {% csrf_token %}
+            <button type="submit" class="logout">Logout</button>
+        </form>
+
+    </aside>
+
+    <main class="content">
+
+        <div class="form-container">
+
+            <h1>{{ title }}</h1>
+
+            <p class="subtitle">Enter the event information below.</p>
+
+            <form method="POST">
+
+                {% csrf_token %}
+
+                {{ form.as_p }}
+
+                <div class="form-actions">
+
+                    <button type="submit" class="save-button">
+                        Save Event
+                    </button>
+
+                    <a href="{% url 'event_list' %}" class="cancel-button">
+                        Cancel
+                    </a>
+
+                </div>
+
+            </form>
+
+        </div>
+
+    </main>
+
+</div>
+
+</body>
+</html>

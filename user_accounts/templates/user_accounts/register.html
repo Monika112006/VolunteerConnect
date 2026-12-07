@@ -1,0 +1,184 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Create Account | VolunteerConnect</title>
+
+    {% load static %}
+    <link rel="stylesheet" href="{% static 'user_accounts/css/auth.css' %}">
+</head>
+
+<body>
+
+<div class="auth-container">
+    <div class="auth-card">
+
+        <div class="brand">
+            <h1>VolunteerConnect</h1>
+            <p>Connecting people. Creating impact.</p>
+        </div>
+
+        <div class="auth-heading">
+            <h2>Create Account</h2>
+            <p>Choose your role and register.</p>
+        </div>
+
+        {% if messages %}
+            {% for message in messages %}
+                <p class="message">{{ message }}</p>
+            {% endfor %}
+        {% endif %}
+
+        <form method="POST">
+            {% csrf_token %}
+
+            <div class="role-selection">
+                <label>Select Your Role</label>
+
+                <div class="role-options">
+                    {% for choice in form.role %}
+                        <label class="role-card">
+                            {{ choice.tag }}
+
+                            <span class="role-content">
+                                <strong>{{ choice.choice_label }}</strong>
+
+                                {% if choice.data.value == 'VOLUNTEER' %}
+                                    <small>Participate in volunteer activities.</small>
+                                {% else %}
+                                    <small>Manage events and volunteer activities.</small>
+                                {% endif %}
+                            </span>
+                        </label>
+                    {% endfor %}
+                </div>
+
+                {{ form.role.errors }}
+            </div>
+
+            <div class="form-fields">
+
+                <p>
+                    {{ form.username.label_tag }}
+                    {{ form.username }}
+                    {{ form.username.errors }}
+                </p>
+
+                <p>
+                    {{ form.email.label_tag }}
+                    {{ form.email }}
+                    {{ form.email.errors }}
+                </p>
+
+                <h3>Personal Details</h3>
+
+                <p>
+                    <label for="{{ form.name.id_for_label }}">Full Name</label>
+                    {{ form.name }}
+                    {{ form.name.errors }}
+                </p>
+
+                <p>
+                    <label for="{{ form.phone.id_for_label }}">Phone Number</label>
+                    {{ form.phone }}
+                    {{ form.phone.errors }}
+                </p>
+
+                <p>
+                    <label for="{{ form.city.id_for_label }}">City / Location</label>
+                    {{ form.city }}
+                    {{ form.city.errors }}
+                </p>
+
+                <div id="volunteer-fields">
+                    <h3>Volunteer Details</h3>
+
+                    <p>
+                        {{ form.age.label_tag }}
+                        {{ form.age }}
+                        {{ form.age.errors }}
+                    </p>
+
+                    <p>
+                        {{ form.emergency_contact.label_tag }}
+                        {{ form.emergency_contact }}
+                        {{ form.emergency_contact.errors }}
+                    </p>
+                </div>
+
+                <div id="organizer-fields">
+                    <h3>Organisation Details</h3>
+
+                    <p>
+                        <label for="{{ form.organisation_name.id_for_label }}">Organisation Name (Optional)</label>
+                        {{ form.organisation_name }}
+                        {{ form.organisation_name.errors }}
+                    </p>
+
+                    <p>
+                        <label for="{{ form.designation.id_for_label }}">Designation (Optional)</label>
+                        {{ form.designation }}
+                        {{ form.designation.errors }}
+                    </p>
+                </div>
+
+                <h3>Account Security</h3>
+
+                <p>
+                    {{ form.password1.label_tag }}
+                    {{ form.password1 }}
+                    {{ form.password1.errors }}
+                    <span class="helptext">{{ form.password1.help_text }}</span>
+                </p>
+
+                <p>
+                    {{ form.password2.label_tag }}
+                    {{ form.password2 }}
+                    {{ form.password2.errors }}
+                    <span class="helptext">{{ form.password2.help_text }}</span>
+                </p>
+
+            </div>
+
+            <button type="submit">Register</button>
+        </form>
+
+        <p class="auth-footer">
+            Already have an account?
+            <a href="{% url 'login' %}">Login here</a>
+        </p>
+
+    </div>
+</div>
+
+<script>
+    const roleInputs = document.querySelectorAll('input[name="role"]');
+    const volunteerFields = document.getElementById('volunteer-fields');
+    const organizerFields = document.getElementById('organizer-fields');
+
+    function updateRoleFields() {
+        const selectedRole = document.querySelector('input[name="role"]:checked');
+
+        volunteerFields.style.display =
+            selectedRole && selectedRole.value === 'VOLUNTEER'
+                ? 'block'
+                : 'none';
+
+        organizerFields.style.display =
+            selectedRole && selectedRole.value === 'ORGANIZER'
+                ? 'block'
+                : 'none';
+    }
+
+    roleInputs.forEach(input => {
+        input.addEventListener('change', updateRoleFields);
+    });
+
+    updateRoleFields();
+</script>
+
+</body>
+</html>

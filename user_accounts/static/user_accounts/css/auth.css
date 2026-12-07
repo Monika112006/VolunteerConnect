@@ -1,0 +1,219 @@
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    font-family: Arial, sans-serif;
+    background: #f5f7fb;
+    color: #263248;
+}
+
+.auth-container {
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 30px 15px;
+}
+
+.auth-card {
+    width: 100%;
+    max-width: 450px;
+    padding: 40px;
+    background: #ffffff;
+    border-radius: 14px;
+    box-shadow: 0 5px 25px rgba(23, 43, 77, 0.08);
+}
+
+.brand {
+    text-align: center;
+    margin-bottom: 30px;
+}
+
+.brand h1 {
+    color: #172b4d;
+    font-size: 27px;
+    margin-bottom: 8px;
+}
+
+.brand p {
+    color: #718096;
+    font-size: 13px;
+}
+
+.auth-heading {
+    margin-bottom: 25px;
+}
+
+.auth-heading h2 {
+    color: #172b4d;
+    font-size: 22px;
+    margin-bottom: 8px;
+}
+
+.auth-heading p {
+    color: #718096;
+    font-size: 14px;
+}
+
+.form-fields p,
+form > p {
+    margin-bottom: 18px;
+}
+
+label {
+    display: block;
+    font-size: 13px;
+    font-weight: 600;
+    margin-bottom: 7px;
+}
+
+input:not([type="radio"]) {
+    width: 100%;
+    padding: 11px 12px;
+    border: 1px solid #dce2eb;
+    border-radius: 7px;
+    font-size: 14px;
+    outline: none;
+}
+
+input:focus {
+    border-color: #24466f;
+}
+
+.form-fields h3 {
+    color: #172b4d;
+    font-size: 16px;
+    margin: 25px 0 17px;
+}
+
+button {
+    width: 100%;
+    padding: 13px;
+    border: none;
+    border-radius: 7px;
+    background: #172b4d;
+    color: white;
+    font-size: 15px;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+button:hover {
+    background: #24466f;
+}
+
+.auth-footer {
+    text-align: center;
+    margin-top: 25px;
+    font-size: 13px;
+}
+
+.auth-footer a {
+    color: #24466f;
+    font-weight: 600;
+    text-decoration: none;
+}
+
+.errorlist {
+    color: #c0392b;
+    font-size: 12px;
+    padding-left: 18px;
+}
+
+.helptext {
+    display: block;
+    color: #718096;
+    font-size: 11px;
+    margin-top: 5px;
+}
+
+.message {
+    padding: 10px;
+    background: #edf3fa;
+    border-radius: 7px;
+    font-size: 13px;
+}
+
+/* Registration Role Selection */
+
+.role-selection {
+    margin-bottom: 22px;
+}
+
+.role-selection > label {
+    display: block;
+    font-size: 14px;
+    font-weight: 600;
+    margin-bottom: 12px;
+}
+
+.role-options {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+}
+
+.role-card {
+    display: flex;
+    align-items: flex-start;
+    gap: 9px;
+    padding: 15px 12px;
+    border: 1px solid #dce2eb;
+    border-radius: 9px;
+    cursor: pointer;
+    transition: 0.2s ease;
+}
+
+.role-card:hover {
+    border-color: #315b91;
+    background: #f5f8fc;
+}
+
+.role-card:has(input:checked) {
+    border: 2px solid #24466f;
+    background: #edf3fa;
+}
+
+.role-card input {
+    width: auto;
+    margin-top: 3px;
+    accent-color: #24466f;
+}
+
+.role-content {
+    display: flex;
+    flex-direction: column;
+    gap: 7px;
+}
+
+.role-content strong {
+    color: #172b4d;
+    font-size: 14px;
+}
+
+.role-content small {
+    color: #718096;
+    font-size: 11px;
+    line-height: 1.5;
+}
+
+.role-selection .errorlist {
+    color: #c0392b;
+    font-size: 12px;
+    margin-top: 8px;
+}
+
+@media (max-width: 500px) {
+    .auth-card {
+        padding: 25px 20px;
+    }
+}
+
+@media (max-width: 400px) {
+    .role-options {
+        grid-template-columns: 1fr;
+    }
+}

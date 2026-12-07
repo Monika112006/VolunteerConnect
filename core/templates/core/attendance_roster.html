@@ -1,0 +1,56 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Attendance Roster | VolunteerConnect</title>
+</head>
+
+<body>
+
+    <h1>VolunteerConnect</h1>
+
+    <h2>Attendance Roster</h2>
+
+    <h3>{{ shift.title }}</h3>
+
+    <p><strong>Event:</strong> {{ shift.event.title }}</p>
+    <p><strong>Zone:</strong> {{ shift.zone.name }}</p>
+
+    <hr>
+
+    {% if signups %}
+
+        {% for signup in signups %}
+
+            <h3>{{ signup.volunteer.user.username }}</h3>
+
+            <p>
+                <strong>Attendance:</strong>
+
+                {% if signup.attendance %}
+                    {{ signup.attendance.get_status_display }}
+                {% else %}
+                    Not Marked
+                {% endif %}
+            </p>
+
+            <a href="{% url 'attendance_mark' signup.id %}">
+                Mark / Update Attendance
+            </a>
+
+            <hr>
+
+        {% endfor %}
+
+    {% else %}
+
+        <p>No active volunteer signups for this shift.</p>
+
+    {% endif %}
+
+    <a href="{% url 'shift_list' %}">Back to Shifts</a>
+
+</body>
+</html>

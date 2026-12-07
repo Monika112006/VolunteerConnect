@@ -1,0 +1,126 @@
+
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{{ title }} | VolunteerConnect</title>
+
+    <link rel="stylesheet" href="{% static 'core/css/shift_form.css' %}">
+</head>
+
+<body>
+
+<div class="page">
+
+    <aside class="sidebar">
+
+        <div class="brand">VolunteerConnect</div>
+
+        {% if request.user.role == 'ORGANIZER' %}
+            <a href="{% url 'organizer_dashboard' %}">Dashboard</a>
+        {% elif request.user.role == 'ADMIN' %}
+            <a href="{% url 'administrator_dashboard' %}">Dashboard</a>
+        {% elif request.user.role == 'ZONE_LEAD' %}
+            <a href="{% url 'zone_lead_dashboard' %}">Dashboard</a>
+        {% endif %}
+
+        <a href="{% url 'event_list' %}">Events</a>
+        <a href="{% url 'shift_list' %}" class="active">Shifts</a>
+
+        {% if request.user.role == 'ORGANIZER' or request.user.role == 'ADMIN' %}
+            <a href="{% url 'announcement_list' %}">Announcements</a>
+            <a href="{% url 'audit_log_list' %}">Audit Logs</a>
+        {% endif %}
+
+        <form method="post" action="{% url 'logout' %}">
+            {% csrf_token %}
+            <button type="submit" class="logout">Logout</button>
+        </form>
+
+    </aside>
+
+    <main class="content">
+
+        <div class="form-container">
+
+            <h1>{{ title }}</h1>
+
+            <p class="subtitle">Enter the shift information below.</p>
+
+            {% if messages %}
+                {% for message in messages %}
+                    <div class="message">{{ message }}</div>
+                {% endfor %}
+            {% endif %}
+
+            {% if form.non_field_errors %}
+                <div class="form-errors">
+                    {{ form.non_field_errors }}
+                </div>
+            {% endif %}
+
+            <form method="POST">
+
+                {% csrf_token %}
+
+                <div class="form-group">
+                    <label for="{{ form.event.id_for_label }}">Event</label>
+                    {{ form.event }}
+                    {{ form.event.errors }}
+                </div>
+
+                <div class="form-group">
+                    <label for="{{ form.zone.id_for_label }}">Zone</label>
+                    {{ form.zone }}
+                    {{ form.zone.errors }}
+                </div>
+
+                <div class="form-group">
+                    <label for="{{ form.title.id_for_label }}">Shift Title</label>
+                    {{ form.title }}
+                    {{ form.title.errors }}
+                </div>
+
+                <div class="form-group">
+                    <label for="{{ form.start_time.id_for_label }}">Start Time</label>
+                    {{ form.start_time }}
+                    {{ form.start_time.errors }}
+                </div>
+
+                <div class="form-group">
+                    <label for="{{ form.end_time.id_for_label }}">End Time</label>
+                    {{ form.end_time }}
+                    {{ form.end_time.errors }}
+                </div>
+
+                <div class="form-group">
+                    <label for="{{ form.capacity.id_for_label }}">Capacity</label>
+                    {{ form.capacity }}
+                    {{ form.capacity.errors }}
+                </div>
+
+                <div class="form-actions">
+
+                    <button type="submit" class="save-button">
+                        Save Shift
+                    </button>
+
+                    <a href="{% url 'shift_list' %}" class="cancel-button">
+                        Cancel
+                    </a>
+
+                </div>
+
+            </form>
+
+        </div>
+
+    </main>
+
+</div>
+
+</body>
+</html>

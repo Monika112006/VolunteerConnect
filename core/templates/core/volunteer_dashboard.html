@@ -1,0 +1,76 @@
+
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Volunteer Dashboard | VolunteerConnect</title>
+
+    <link rel="stylesheet" href="{% static 'core/css/volunteer_dashboard.css' %}">
+</head>
+<body>
+
+<div class="dashboard">
+
+    <aside class="sidebar">
+        <div class="brand">VolunteerConnect</div>
+
+        <a href="{% url 'volunteer_dashboard' %}" class="active">
+            Dashboard
+        </a>
+
+        <a href="{% url 'shift_list' %}">
+            Available Shifts
+        </a>
+
+        <a href="{% url 'volunteer_attendance' %}">
+            My Attendance
+        </a>
+
+        <form method="post" action="{% url 'logout' %}">
+            {% csrf_token %}
+            <button type="submit" class="logout">
+                Logout
+            </button>
+        </form>
+    </aside>
+
+    <main class="main-content">
+
+        <header class="topbar">
+            <h1>Dashboard</h1>
+        </header>
+
+        <section class="welcome">
+            <h2>Welcome, {{ volunteer.user.username }}!</h2>
+            <p>Manage your volunteer activities from here.</p>
+        </section>
+
+        <section class="stats">
+
+            <div class="stat-card">
+                <h3>Active Signups</h3>
+                <p>{{ active_signups }}</p>
+            </div>
+
+        </section>
+
+        <section class="section">
+            <h2>Volunteer Activities</h2>
+
+            <a href="{% url 'shift_list' %}" class="action-link">
+                View Available Shifts
+            </a>
+
+            <a href="{% url 'volunteer_attendance' %}" class="action-link">
+                View My Attendance
+            </a>
+        </section>
+
+    </main>
+
+</div>
+
+</body>
+</html>

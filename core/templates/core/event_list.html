@@ -1,0 +1,111 @@
+
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Events | VolunteerConnect</title>
+
+    <link rel="stylesheet" href="{% static 'core/css/event_list.css' %}">
+</head>
+
+<body>
+
+<div class="page">
+
+    <aside class="sidebar">
+
+        <div class="brand">VolunteerConnect</div>
+
+        {% if request.user.role == 'VOLUNTEER' %}
+            <a href="{% url 'volunteer_dashboard' %}">Dashboard</a>
+        {% elif request.user.role == 'ORGANIZER' %}
+            <a href="{% url 'organizer_dashboard' %}">Dashboard</a>
+        {% elif request.user.role == 'ZONE_LEAD' %}
+            <a href="{% url 'zone_lead_dashboard' %}">Dashboard</a>
+        {% elif request.user.role == 'ADMIN' %}
+            <a href="{% url 'administrator_dashboard' %}">Dashboard</a>
+        {% endif %}
+
+        <a href="{% url 'event_list' %}" class="active">Events</a>
+        <a href="{% url 'shift_list' %}">Shifts</a>
+
+        {% if request.user.role == 'ORGANIZER' or request.user.role == 'ADMIN' %}
+            <a href="{% url 'announcement_list' %}">Announcements</a>
+            <a href="{% url 'audit_log_list' %}">Audit Logs</a>
+        {% endif %}
+
+        <form method="post" action="{% url 'logout' %}">
+            {% csrf_token %}
+            <button type="submit" class="logout">Logout</button>
+        </form>
+
+    </aside>
+
+    <main class="content">
+
+        <header class="header">
+            <h1>Events</h1>
+
+            {% if request.user.role == 'ORGANIZER' %}
+                <a href="{% url 'event_create' %}" class="primary-button">
+                    + Create Event
+                </a>
+            {% endif %}
+        </header>
+
+        {% if messages %}
+            {% for message in messages %}
+                <div class="message">{{ message }}</div>
+            {% endfor %}
+        {% endif %}
+
+        <section class="event-grid">
+
+            {% for event in events %}
+
+                <article class="event-card">
+
+                    <h2>{{ event.title }}</h2>
+
+                    <p>{{ event.description }}</p>
+
+                    <div class="event-details">
+                        <p><strong>Location:</strong> {{ event.location }}</p>
+                        <p><strong>Start:</strong> {{ event.start_date }}</p>
+                        <p><strong>End:</strong> {{ event.end_date }}</p>
+                    </div>
+
+                    {% if request.user.role == 'ORGANIZER' or request.user.role == 'ADMIN' %}
+                        <div class="card-actions">
+                            <a href="{% url 'event_update' event.id %}" class="edit-button">
+                                Edit
+                            </a>
+
+                            <a href="{% url 'event_delete' event.id %}" class="delete-button">
+                                Delete
+                            </a>
+                        </div>
+                    {% endif %}
+
+                </article>
+
+            {% empty %}
+
+                <div class="empty-state">
+                    <h2>No events available</h2>
+                    <p>There are currently no events to display.</p>
+                </div>
+
+            {% endfor %}
+
+        </section>
+
+    </main>
+
+</div>
+
+</body>
+</html>
